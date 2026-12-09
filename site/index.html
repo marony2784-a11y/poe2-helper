@@ -17,6 +17,8 @@
 <meta property="og:url" content="https://poe2-helper.vercel.app/">
 <meta property="og:locale" content="ko_KR">
 <meta name="theme-color" content="#14110d">
+<link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/gh/marony2784-a11y/poe2-helper@main/site/img/favicon.png">
+<link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/marony2784-a11y/poe2-helper@main/site/img/apple-touch-icon.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"PoE2 도우미","operatingSystem":"Windows 10, Windows 11","applicationCategory":"GameApplication","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"패스 오브 엑자일 2 초보를 위한 무료 한글 도우미: 패시브 트리 순서, 아이템 비교, 퀘스트 안내, 아이템 필터.","url":"https://poe2-helper.vercel.app/","image":"https://cdn.jsdelivr.net/gh/marony2784-a11y/poe2-helper@main/site/img/og.jpg"}
 </script>
@@ -110,6 +112,9 @@ footer .other{display:inline-block;margin-top:10px;padding:8px 14px;border:1px s
       <div class="card"><b>다른 사이트 빌드 가져오기</b><br>PoB 코드나 maxroll·pobb.in·poe.ninja 링크를 붙여 넣으면 바로 불러와요.</div>
       <div class="card"><b>.build 파일 자동 인식</b><br>빌드 파일을 다운로드하면 알아서 목록에 넣고 "게임에 적용" 버튼을 띄워 줘요.</div>
       <div class="card"><b>단축키 바꾸기</b><br>키가 다른 프로그램과 겹치면 설정에서 원하는 키로 바꿀 수 있어요.</div>
+      <div class="card"><b>Ctrl+D 시세 확인</b><br>아이템에 Ctrl+C 후 Ctrl+D를 누르면 거래소에서 비슷한 매물 가격을 찾아 게임 위에 보여 줘요. 카카오 거래소 지원.</div>
+      <div class="card"><b>화폐 시세표</b><br>오브·룬·에센스 같은 화폐가 지금 얼마인지 한글로 한눈에 볼 수 있어요.</div>
+      <div class="card"><b>바탕화면 바로가기</b><br>처음 켤 때 바탕화면과 시작 메뉴에 바로가기를 자동으로 만들어요.</div>
     </div>
   </div>
 </section>
@@ -154,6 +159,14 @@ footer .other{display:inline-block;margin-top:10px;padding:8px 14px;border:1px s
 </section>
 </main>
 
+<section id="community" style="display:none">
+  <div class="wrap" style="text-align:center">
+    <h2>질문·오류 제보·업데이트 소식</h2>
+    <p class="lead">쓰다가 모르는 게 있거나 이상한 점이 있으면 편하게 물어보세요.</p>
+    <a id="commBtn" class="btn" href="#" target="_blank" rel="noopener">소통방 들어가기</a>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     <p>PoE2 도우미는 Grinding Gear Games·카카오게임즈와 관계없는 <b>무료 팬 도구</b>예요. Path of Exile은 Grinding Gear Games의 상표입니다.</p>
@@ -163,5 +176,6 @@ footer .other{display:inline-block;margin-top:10px;padding:8px 14px;border:1px s
 </footer>
 
 <script src="app.js" defer></script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
