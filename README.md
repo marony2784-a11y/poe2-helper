@@ -12,6 +12,6 @@
 **다운로드:** [Releases](../../releases/latest)  
 **문의·오류 제보:** [루나루트 게시판](https://bloodmoonchronicle.com/#board/poe2)
 
-Claude(Anthropic의 AI)와 함께 만들었어요. 기획과 방향은 만든 사람이 정하고, 프로그램은 Claude가 만들었어요.
+Made with Claude AI
 
 자동 플레이·게임 메모리 읽기 기능은 없어요. Grinding Gear Games·카카오게임즈와 관계없는 팬 도구입니다.
