@@ -57,16 +57,30 @@ details p{margin:10px 0 0;color:#d6ccba}
 footer{padding:40px 0 60px;color:var(--dim);font-size:13px;border-top:1px solid #241e16}
 footer .other{display:inline-block;margin-top:10px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;text-decoration:none}
 @media(max-width:760px){.feat{grid-template-columns:1fr}.feat:nth-child(even) .txt{order:0}.grid3{grid-template-columns:1fr}}
+.topnav{position:sticky;top:0;z-index:10;background:#14110dee;backdrop-filter:blur(6px);border-bottom:1px solid #241e16}
+.topnav .wrap{display:flex;align-items:center;gap:6px;height:54px}
+.topnav .logo{font-weight:800;color:var(--gold);text-decoration:none;font-size:17px;margin-right:auto}
+.topnav a.m{color:var(--text);text-decoration:none;padding:6px 12px;border-radius:8px;font-size:15px}
+.topnav a.m.on{background:#262017;color:var(--gold)}
+.topnav a.dl{background:var(--gold);color:#1a140c;font-weight:700}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);margin-left:8px}
+@media(max-width:640px){.topnav a.m{padding:6px 8px;font-size:14px}.topnav .logo{font-size:15px}.btn.ghost{margin:10px 0 0}}
 </style>
 </head>
 <body>
+<nav class="topnav"><div class="wrap">
+  <a class="logo" href="/">PoE2 도우미</a>
+  <a class="m on" href="/">프로그램</a>
+  <a class="m" href="/builds">빌드 모음</a>
+  <a class="m dl" href="https://github.com/marony2784-a11y/poe2-helper/releases/latest/download/PoE2Helper-win64.zip">다운로드</a>
+</div></nav>
 
 <header class="hero">
   <div class="wrap">
     <span class="badge">무료 · 한글 · Windows PC · 카카오 버전 지원</span>
     <h1>PoE2 도우미</h1>
     <p class="sub">패스 오브 엑자일 2, 너무 어려워서 그만두셨나요?<br>트리는 <b>순서대로</b>, 아이템은 <b>바꿀지 말지</b>, 퀘스트는 <b>다음에 뭘 할지</b> 알려 드려요.</p>
-    <a id="dl" class="btn" href="https://github.com/marony2784-a11y/poe2-helper/releases/latest/download/PoE2Helper-win64.zip">다운로드</a>
+    <a id="dl" class="btn" href="https://github.com/marony2784-a11y/poe2-helper/releases/latest/download/PoE2Helper-win64.zip">다운로드</a><a class="btn ghost" href="/builds">한국어 빌드 모음</a>
     <div class="meta" id="dlmeta">Windows 10/11 · 설치 후 바로 사용</div>
     <img onerror="this.remove()" src="https://cdn.jsdelivr.net/gh/marony2784-a11y/poe2-helper@main/site/img/tree.webp" alt="PoE2 도우미 패시브 트리 화면 — 찍을 순서가 번호로 표시됨" width="680" height="417">
   </div>

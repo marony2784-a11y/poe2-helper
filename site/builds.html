@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한국어 빌드 모음 — 패스 오브 엑자일 2 (PoE2) 1.0 추천 빌드 · 유저 빌드</title>
+<meta name="description" content="패스 오브 엑자일 2(PoE2) 1.0 빌드를 한국어로 모았어요. 외국 인기 빌드 한국어 소개와 한국 유저가 직접 올린 빌드, PoB 코드 복사, PoE2 도우미로 바로 열기.">
+<meta name="keywords" content="패스오브엑자일2 빌드, PoE2 빌드, 패오엑2 빌드, 1.0 빌드, 리그 시작 빌드, PoB, 한국어 빌드, 워리어, 위치, 레인저, 소서리스, 듀얼리스트, 섀도우">
+<link rel="canonical" href="https://poe2-helper.vercel.app/builds">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PoE2 한국어 빌드 모음 — 1.0 추천 빌드 · 유저 빌드">
+<meta property="og:description" content="외국 인기 빌드 한국어 소개 + 한국 유저 빌드. PoB 코드 복사, PoE2 도우미로 바로 열기.">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/marony2784-a11y/poe2-helper@main/site/img/og.jpg">
+<meta property="og:url" content="https://poe2-helper.vercel.app/builds">
+<meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="#14110d">
+<link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/gh/marony2784-a11y/poe2-helper@main/site/img/favicon.png">
+<style>
+:root{--bg:#14110d;--card:#1e1a14;--card2:#262017;--line:#3a3125;--gold:#d8b26a;--text:#ece4d6;--dim:#a89d8a;--ok:#7fc77f;--bad:#e07a6a;--blue:#8fbfe8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;line-height:1.6;word-break:keep-all}
+a{color:var(--gold)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.nav{position:sticky;top:0;z-index:10;background:#14110dee;backdrop-filter:blur(6px);border-bottom:1px solid #241e16}
+.nav .wrap{display:flex;align-items:center;gap:6px;height:54px}
+.nav .logo{font-weight:800;color:var(--gold);text-decoration:none;font-size:17px;margin-right:auto}
+.nav a.m{color:var(--text);text-decoration:none;padding:6px 12px;border-radius:8px;font-size:15px}
+.nav a.m.on{background:var(--card2);color:var(--gold)}
+.nav a.dl{background:var(--gold);color:#1a140c;font-weight:700}
+header{padding:36px 0 18px}
+h1{font-size:clamp(26px,4vw,36px);margin:0 0 6px;color:var(--gold)}
+.lead{color:var(--dim);margin:0}
+.btn{display:inline-block;background:var(--gold);color:#1a140c;font-weight:700;font-size:15px;padding:10px 18px;border-radius:9px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn.small{font-size:13px;padding:6px 12px}
+.btn:disabled{opacity:.5;cursor:default}
+.cls{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 6px}
+.cls button{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:99px;padding:7px 14px;cursor:pointer;font-size:14px;font-family:inherit}
+.cls button.on{border-color:var(--gold);color:var(--gold);background:var(--card2)}
+.cls .new{color:var(--ok);font-size:11px;margin-left:3px}
+h2{font-size:20px;margin:28px 0 4px;color:var(--gold);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h2 .sp{flex:1}
+.hint{color:var(--dim);font-size:13px;margin:0 0 12px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.bcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;cursor:pointer;transition:border-color .15s}
+.bcard:hover{border-color:var(--gold)}
+.bcard .nm{font-weight:700;font-size:16px}
+.bcard .sub{color:var(--dim);font-size:13px;margin-top:2px}
+.bcard .ds{font-size:14px;color:#d6ccba;margin-top:8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bcard .ft{display:flex;gap:10px;margin-top:10px;font-size:12px;color:var(--dim)}
+.tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-left:5px;color:var(--dim);vertical-align:2px}
+.tag.ko{border-color:#4f6b3e;color:var(--ok)}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:18px;color:var(--dim)}
+.empty a{display:inline-block;margin:6px 10px 0 0}
+.sort{font-size:13px;font-weight:400}
+.sort button{background:none;border:0;color:var(--dim);cursor:pointer;font-family:inherit;font-size:13px;padding:2px 6px}
+.sort button.on{color:var(--gold);text-decoration:underline}
+.more{margin-top:12px;text-align:center}
+/* 자세히 */
+.detail{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;margin:24px 0}
+.detail h1{font-size:26px}
+.detail .sub{color:var(--dim)}
+.detail .ds{white-space:pre-wrap;margin:16px 0;color:#e2d8c6}
+.pobbox{display:flex;gap:8px;align-items:stretch;margin:12px 0}
+.pobbox input{flex:1;min-width:0;background:#120f0b;border:1px solid var(--line);color:var(--dim);border-radius:8px;padding:8px 10px;font-family:monospace;font-size:12px}
+.how{background:var(--card2);border-radius:10px;padding:12px 14px;font-size:14px;color:#d6ccba;margin-top:14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.msg{font-size:13px;margin-left:6px}
+#pobMsg:empty,#actMsg:empty{display:none}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+/* 올리기 */
+form .row{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:start;margin-bottom:12px}
+form label{color:var(--dim);font-size:14px;padding-top:8px}
+form input,form select,form textarea{width:100%;background:#120f0b;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:9px 11px;font-family:inherit;font-size:15px}
+form textarea{min-height:110px;resize:vertical}
+form .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+form .chips label{display:inline-flex;gap:4px;align-items:center;padding:0 12px 0 0;color:var(--text);font-size:14px}
+form .chips input{width:auto}
+form small{color:var(--dim);font-size:12px;display:block;margin-top:4px}
+.note{font-size:13px;color:var(--dim);background:var(--card2);border-radius:8px;padding:10px 12px;margin:6px 0 16px}
+footer{padding:40px 0 60px;color:var(--dim);font-size:13px;border-top:1px solid #241e16;margin-top:48px}
+.hidden{display:none!important}
+@media(max-width:640px){.nav a.m{padding:6px 8px;font-size:14px}.nav .logo{font-size:15px}form .row{grid-template-columns:1fr;gap:4px}form label{padding-top:0}form .pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="/">PoE2 도우미</a>
+  <a class="m" href="/">프로그램</a>
+  <a class="m on" href="/builds">빌드 모음</a>
+  <a class="m dl" href="https://github.com/marony2784-a11y/poe2-helper/releases/latest/download/PoE2Helper-win64.zip">다운로드</a>
+</div></nav>
+
+<main class="wrap">
+  <!-- 목록 -->
+  <div id="vList">
+    <header>
+      <h1>한국어 빌드 모음</h1>
+      <p class="lead">패스 오브 엑자일 2 · 1.0 빌드를 한국어로 모았어요. 외국 인기 빌드 소개와 한국 유저가 직접 올린 빌드를 함께 볼 수 있어요.</p>
+      <div style="margin-top:16px"><a class="btn" href="#new">+ 내 빌드 올리기</a></div>
+    </header>
+    <div class="cls" id="clsBar"></div>
+
+    <h2>추천 빌드 <span class="tag">외국 공략 한국어 소개</span></h2>
+    <p class="hint">maxroll · mobalytics 같은 외국 공략의 인기 1.0 빌드를 짧게 소개해요. 자세한 내용은 원래 공략에서 보세요.</p>
+    <div id="recoList" class="list"></div>
+
+    <h2>유저 빌드 <span class="tag ko">한국 유저</span><span class="sp"></span>
+      <span class="sort" id="sortBar"><button data-s="new" class="on">최신순</button><button data-s="like">추천순</button></span></h2>
+    <p class="hint">한국 유저가 직접 올린 빌드예요. 회원가입 없이 누구나 올릴 수 있어요.</p>
+    <div id="userList" class="list"></div>
+    <div class="more"><button class="btn ghost small hidden" id="moreBtn">더 보기</button></div>
+  </div>
+
+  <!-- 자세히 -->
+  <div id="vDetail" class="hidden"></div>
+
+  <!-- 올리기 / 고치기 -->
+  <div id="vForm" class="hidden">
+    <header><h1 id="fTitle">내 빌드 올리기</h1>
+      <p class="lead">회원가입 없이 올릴 수 있어요. 비밀번호는 나중에 고치거나 지울 때 필요해요.</p></header>
+    <form id="bForm" autocomplete="off">
+      <div class="row"><label>닉네임</label><div class="pair">
+        <input name="nick" maxlength="16" required placeholder="1~16자">
+        <input name="pw" type="password" maxlength="64" required placeholder="비밀번호 (4자 이상)"></div></div>
+      <div class="row"><label>직업 · 전직</label><div class="pair">
+        <select name="cls" required></select><select name="asc"></select></div></div>
+      <div class="row"><label>빌드 이름</label><input name="name" maxlength="60" required placeholder="예: 지진 타이탄 리그 시작용"></div>
+      <div class="row"><label>주력 스킬</label><input name="skill" maxlength="40" placeholder="예: 지진, 얼음 화살"></div>
+      <div class="row"><label>태그</label><div class="chips" id="tagBox"></div></div>
+      <div class="row"><label>설명</label><div><textarea name="desc" maxlength="3000" placeholder="어떤 빌드인지, 장점·단점, 레벨업 팁, 필요한 장비 등을 자유롭게 써 주세요."></textarea></div></div>
+      <div class="row"><label>PoB 코드·링크</label><div><textarea name="pob" required style="min-height:70px;font-family:monospace;font-size:12px" placeholder="Path of Building 코드나 pobb.in 링크를 붙여 넣으세요"></textarea>
+        <small>PoE2 도우미 프로그램에서 [빌드 · 트리] → [PoB 코드·링크]로 바로 열 수 있게 돼요.</small></div></div>
+      <div class="row"><label>공략·영상 주소</label><input name="guide" maxlength="300" placeholder="(선택) https:// 로 시작하는 주소"></div>
+      <div class="note">개인 정보(전화번호, 메일 등)는 쓰지 마세요. 욕설·광고·남의 빌드를 내 것처럼 올린 글은 신고가 3번 쌓이면 자동으로 숨겨지고, 관리자가 지울 수 있어요.</div>
+      <div class="acts"><button class="btn" type="submit" id="fSubmit">올리기</button><a class="btn ghost" href="#" id="fCancel">취소</a><span class="msg" id="fMsg"></span></div>
+    </form>
+  </div>
+</main>
+
+<footer><div class="wrap">
+  PoE2 도우미는 Grinding Gear Games, 카카오게임즈와 관계없는 무료 팬 제작 도구예요. 추천 빌드의 내용과 저작권은 각 공략을 만든 분께 있어요.<br>
+  <a href="/">PoE2 도우미 홈</a>
+</div></footer>
+
+<script>
+(() => {
+const SB = 'https://ihsuvoqzxmkvontntzia.supabase.co';
+const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imloc3V2b3F6eG1rdm9udG50emlhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwNDQyMDUsImV4cCI6MjExMjYyMDIwNX0.p-XkgXwLPNEMZIkeKs9snLr3abu8VZbk_1TG-bxXMtc';
+const TAGS = ['초보 추천', '리그 시작', '저예산', '맵핑', '보스용', '튼튼함', '빠름'];
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const safeUrl = (u) => /^https:\/\/[^\s"'<>]+$/.test(u || '') ? u : '';
+const ago = (t) => { const s = (Date.now() - new Date(t)) / 1000; if (s < 3600) return Math.max(1, Math.floor(s / 60)) + '분 전'; if (s < 86400) return Math.floor(s / 3600) + '시간 전'; if (s < 86400 * 30) return Math.floor(s / 86400) + '일 전'; return new Date(t).toLocaleDateString('ko-KR'); };
+
+async function rpc(fn, args) {
+  const r = await fetch(SB + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(args || {}) });
+  const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch {}
+  if (!r.ok) throw new Error((j && (j.message || j.hint)) || ('오류 ' + r.status));
+  return j;
+}
+
+let base = null, cls = '', sort = 'new', offset = 0, editing = null;
+const clsOf = (id) => (base && base.classes.find((c) => c.id === id)) || null;
+const ascKo = (c, en) => { const a = c && c.asc.find((x) => x.en === en); return a ? a.ko : en; };
+
+function params() { const o = {}; location.hash.replace(/^#/, '').split('&').forEach((p) => { const [k, v] = p.split('='); if (k) o[k] = decodeURIComponent(v || ''); }); return o; }
+
+// ---------- 목록 ----------
+function renderClsBar() {
+  $('#clsBar').innerHTML = `<button data-c="" class="${cls ? '' : 'on'}">전체</button>` + base.classes.map((c) => `<button data-c="${esc(c.id)}" class="${c.id === cls ? 'on' : ''}">${esc(c.ko)}${c.new ? '<span class="new">NEW</span>' : ''}</button>`).join('');
+  $('#clsBar').querySelectorAll('button').forEach((b) => b.onclick = () => { location.hash = b.dataset.c ? 'c=' + b.dataset.c : ''; });
+}
+function renderReco() {
+  const cs = cls ? [clsOf(cls)].filter(Boolean) : base.classes;
+  const items = [];
+  cs.forEach((c) => (c.builds || []).forEach((b, i) => { if (!b.user) items.push({ c, b, i }); }));
+  if (!items.length) {
+    const c = cls ? clsOf(cls) : null;
+    const links = c ? (c.links || []) : (base.links || []);
+    $('#recoList').innerHTML = `<div class="empty">${cls ? esc(c.ko) + ' 추천 빌드를 정리하고 있어요. 하루 두 번 새로 채워져요.' : '추천 빌드를 정리하고 있어요. 하루 두 번 새로 채워져요.'}<br>그동안 아래 사이트에서 찾아보세요.<br>${links.map((l) => safeUrl(l.url) ? `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>` : '').join('')}</div>`;
+    return;
+  }
+  $('#recoList').innerHTML = items.map(({ c, b, i }) => `<div class="bcard" data-k="r${esc(c.id)}.${i}">
+    <div class="nm">${esc(b.name)}${(b.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+    <div class="sub">${esc(c.ko)} · ${esc(ascKo(c, b.asc))}${b.skill ? ' · ' + esc(b.skill) : ''}</div>
+    ${b.desc ? `<div class="ds">${esc(b.desc)}</div>` : ''}
+    <div class="ft"><span>${b.author ? '만든 사람 ' + esc(b.author) : ''}</span>${b.pob ? '<span>PoB 있음</span>' : ''}</div></div>`).join('');
+  $('#recoList').querySelectorAll('.bcard').forEach((el) => el.onclick = () => { location.hash = 'b=' + el.dataset.k; });
+}
+async function loadUsers(append) {
+  if (!append) { offset = 0; $('#userList').innerHTML = '<div class="empty">불러오는 중…</div>'; }
+  try {
+    const rows = await rpc('list_builds', { p_cls: cls || null, p_sort: sort, p_limit: 30, p_offset: offset });
+    offset += rows.length;
+    const html = rows.map((u) => { const c = clsOf(u.cls); return `<div class="bcard" data-id="${u.id}">
+      <div class="nm">${esc(u.name)}<span class="tag ko">한국 유저</span>${(u.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+      <div class="sub">${esc(c ? c.ko : u.cls)}${u.asc_name ? ' · ' + esc(ascKo(c, u.asc_name)) : ''}${u.skill ? ' · ' + esc(u.skill) : ''}</div>
+      ${u.descr ? `<div class="ds">${esc(u.descr)}</div>` : ''}
+      <div class="ft"><span>${esc(u.nick)}</span><span>${ago(u.created_at)}</span><span>추천 ${u.likes}</span></div></div>`; }).join('');
+    if (!append) $('#userList').innerHTML = html || `<div class="empty">아직 ${cls ? esc(clsOf(cls).ko) + ' ' : ''}유저 빌드가 없어요. 첫 번째로 <a href="#new">빌드를 올려 보세요</a>!</div>`;
+    else $('#userList').insertAdjacentHTML('beforeend', html);
+    $('#userList').querySelectorAll('.bcard[data-id]').forEach((el) => el.onclick = () => { location.hash = 'b=u' + el.dataset.id; });
+    $('#moreBtn').classList.toggle('hidden', rows.length < 30);
+  } catch (e) {
+    if (!append) $('#userList').innerHTML = `<div class="empty">유저 빌드를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요. (${esc(e.message)})</div>`;
+  }
+}
+$('#moreBtn').onclick = () => loadUsers(true);
+$('#sortBar').querySelectorAll('button').forEach((b) => b.onclick = () => { sort = b.dataset.s; $('#sortBar').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); loadUsers(); });
+
+// ---------- 자세히 ----------
+function howTo() {
+  return `<div class="how"><b>PoE2 도우미에서 열기</b><br>① 위의 [PoB 코드 복사]를 누르고 ② 프로그램 [빌드 · 트리] 탭 → [PoB 코드·링크]에 붙여 넣으면 찍는 순서·스킬·전직이 바로 나와요.<br>프로그램이 없다면 <a href="/">여기서 무료로 받을 수 있어요</a>.</div>`;
+}
+function pobBox(pob) {
+  return `<div class="pobbox"><input readonly id="pobIn" value="${esc(pob)}"><button class="btn small" id="pobCopy">PoB 코드 복사</button></div><span class="msg" id="pobMsg"></span>`;
+}
+function bindCopy() {
+  const b = $('#pobCopy'); if (!b) return;
+  b.onclick = async () => { const v = $('#pobIn').value; try { await navigator.clipboard.writeText(v); } catch { $('#pobIn').select(); document.execCommand('copy'); } $('#pobMsg').className = 'msg ok'; $('#pobMsg').textContent = '복사했어요. 프로그램에 붙여 넣으세요.'; };
+}
+function showReco(key) {
+  const m = key.match(/^r([A-Za-z]+)\.(\d+)$/); const c = m && clsOf(m[1]); const b = c && c.builds[+m[2]];
+  if (!b) { $('#vDetail').innerHTML = '<div class="detail">빌드를 찾을 수 없어요. <a href="#">목록으로</a></div>'; return; }
+  document.title = b.name + ' — PoE2 한국어 빌드 모음';
+  $('#vDetail').innerHTML = `<p><a href="#c=${esc(c.id)}">← ${esc(c.ko)} 빌드 목록</a></p><div class="detail">
+    <h1>${esc(b.name)}</h1>
+    <div class="sub">${esc(c.ko)} · ${esc(ascKo(c, b.asc))}${b.skill ? ' · 주력 스킬: ' + esc(b.skill) : ''}${(b.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+    ${b.desc ? `<div class="ds">${esc(b.desc)}</div>` : ''}
+    <div class="sub">만든 사람: ${esc(b.author || '알 수 없음')} · 한국어 소개는 PoE2 도우미가 짧게 정리한 내용이에요.</div>
+    ${b.pob ? pobBox(b.pob) : ''}
+    <div class="acts">${safeUrl(b.guide) ? `<a class="btn" href="${esc(b.guide)}" target="_blank" rel="noopener">원래 공략 보기 ↗</a>` : ''}</div>
+    ${b.pob ? howTo() : `<div class="how">이 빌드는 원래 공략 페이지에서 PoB 코드나 빌드 파일을 받을 수 있어요. 받은 코드를 프로그램 [빌드 · 트리] → [PoB 코드·링크]에 붙여 넣으세요.</div>`}
+  </div>`;
+  bindCopy();
+}
+async function showUser(id) {
+  $('#vDetail').innerHTML = '<div class="detail">불러오는 중…</div>';
+  let u;
+  try { u = (await rpc('get_build', { p_id: +id }))[0]; } catch (e) { $('#vDetail').innerHTML = `<div class="detail">불러오지 못했어요. (${esc(e.message)}) <a href="#">목록으로</a></div>`; return; }
+  if (!u) { $('#vDetail').innerHTML = '<div class="detail">지워졌거나 숨겨진 빌드예요. <a href="#">목록으로</a></div>'; return; }
+  const c = clsOf(u.cls);
+  document.title = u.name + ' — PoE2 한국어 빌드 모음';
+  $('#vDetail').innerHTML = `<p><a href="#c=${esc(u.cls)}">← ${esc(c ? c.ko : u.cls)} 빌드 목록</a></p><div class="detail">
+    <h1>${esc(u.name)}</h1>
+    <div class="sub">${esc(c ? c.ko : u.cls)}${u.asc_name ? ' · ' + esc(ascKo(c, u.asc_name)) : ''}${u.skill ? ' · 주력 스킬: ' + esc(u.skill) : ''}<span class="tag ko">한국 유저</span>${(u.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+    <div class="sub">${esc(u.nick)} · ${ago(u.created_at)}${u.updated_at && (new Date(u.updated_at) - new Date(u.created_at) > 60000) ? ' (고침 ' + ago(u.updated_at) + ')' : ''} · 추천 <b id="likeN">${u.likes}</b></div>
+    ${u.descr ? `<div class="ds">${esc(u.descr)}</div>` : ''}
+    ${pobBox(u.pob)}
+    <div class="acts">
+      <button class="btn" id="likeBtn">👍 추천</button>
+      ${safeUrl(u.guide) ? `<a class="btn ghost" href="${esc(u.guide)}" target="_blank" rel="noopener">공략·영상 보기 ↗</a>` : ''}
+      <span class="msg" id="actMsg"></span>
+    </div>
+    ${howTo()}
+    <div class="acts" style="margin-top:18px">
+      <button class="btn ghost small" id="editBtn">고치기</button>
+      <button class="btn ghost small" id="delBtn">지우기</button>
+      <button class="btn ghost small" id="repBtn">신고</button>
+    </div>
+  </div>`;
+  bindCopy();
+  const am = (t, ok) => { $('#actMsg').className = 'msg ' + (ok ? 'ok' : 'bad'); $('#actMsg').textContent = t; };
+  $('#likeBtn').onclick = async () => { try { $('#likeN').textContent = await rpc('vote_build', { p_id: u.id, p_kind: 'like' }); am('추천했어요!', true); } catch (e) { am(e.message); } };
+  $('#repBtn').onclick = async () => { if (!confirm('이 빌드를 신고할까요? (욕설·광고·도용 등) 신고가 3번 쌓이면 숨겨져요.')) return; try { await rpc('vote_build', { p_id: u.id, p_kind: 'report' }); am('신고했어요. 고마워요.', true); } catch (e) { am(e.message); } };
+  $('#delBtn').onclick = async () => { const pw = prompt('올릴 때 쓴 비밀번호를 넣어 주세요. 지우면 되돌릴 수 없어요.'); if (!pw) return; try { await rpc('delete_build', { p_id: u.id, p_pw: pw }); alert('지웠어요.'); location.hash = 'c=' + u.cls; } catch (e) { am(e.message); } };
+  $('#editBtn').onclick = () => { editing = u; location.hash = 'edit=' + u.id; };
+}
+
+// ---------- 올리기 / 고치기 ----------
+function fillAsc(sel) {
+  const c = clsOf($('#bForm').cls.value);
+  $('#bForm').asc.innerHTML = '<option value="">전직 (선택)</option>' + (c ? c.asc.map((a) => `<option value="${esc(a.en)}">${esc(a.ko)} (${esc(a.en)})</option>`).join('') : '');
+  if (sel != null) $('#bForm').asc.value = sel;
+}
+function openForm(u) {
+  const f = $('#bForm'); f.reset(); $('#fMsg').textContent = '';
+  f.cls.innerHTML = base.classes.map((c) => `<option value="${esc(c.id)}">${esc(c.ko)} (${esc(c.id)})</option>`).join('');
+  $('#tagBox').innerHTML = TAGS.map((t) => `<label><input type="checkbox" value="${esc(t)}">${esc(t)}</label>`).join('');
+  if (u) {
+    $('#fTitle').textContent = '빌드 고치기'; $('#fSubmit').textContent = '고친 내용 저장';
+    f.nick.value = u.nick; f.nick.disabled = true; f.cls.value = u.cls; fillAsc(u.asc_name);
+    f.name.value = u.name; f.skill.value = u.skill || ''; f.desc.value = u.descr || ''; f.pob.value = u.pob || ''; f.guide.value = u.guide || '';
+    $('#tagBox').querySelectorAll('input').forEach((i) => i.checked = (u.tags || []).includes(i.value));
+    f.pw.placeholder = '올릴 때 쓴 비밀번호';
+  } else {
+    $('#fTitle').textContent = '내 빌드 올리기'; $('#fSubmit').textContent = '올리기'; f.nick.disabled = false;
+    if (cls) f.cls.value = cls; fillAsc(); f.pw.placeholder = '비밀번호 (4자 이상)';
+    try { const n = localStorage.getItem('poe2b_nick'); if (n) f.nick.value = n; } catch {}
+  }
+  $('#tagBox').querySelectorAll('input').forEach((i) => i.onchange = () => { const on = $('#tagBox').querySelectorAll('input:checked'); if (on.length > 4) { i.checked = false; } });
+}
+$('#bForm').cls.onchange = () => fillAsc();
+$('#fCancel').onclick = (e) => { e.preventDefault(); history.length > 1 ? history.back() : (location.hash = ''); };
+$('#bForm').onsubmit = async (e) => {
+  e.preventDefault();
+  const f = e.target; const btn = $('#fSubmit');
+  const tags = [...$('#tagBox').querySelectorAll('input:checked')].map((i) => i.value);
+  const guide = f.guide.value.trim();
+  if (guide && !/^https:\/\//.test(guide)) { $('#fMsg').className = 'msg bad'; $('#fMsg').textContent = '공략 주소는 https:// 로 시작해야 해요'; return; }
+  const args = { p_pw: f.pw.value, p_cls: f.cls.value, p_asc: f.asc.value, p_name: f.name.value.trim(), p_skill: f.skill.value.trim(), p_tags: tags, p_desc: f.desc.value, p_pob: f.pob.value.trim().replace(/\s+/g, ''), p_guide: guide };
+  btn.disabled = true; $('#fMsg').className = 'msg'; $('#fMsg').textContent = '저장하는 중…';
+  try {
+    let id;
+    if (editing) { await rpc('update_build', Object.assign({ p_id: editing.id }, args)); id = editing.id; }
+    else { id = await rpc('submit_build', Object.assign({ p_nick: f.nick.value.trim() }, args)); try { localStorage.setItem('poe2b_nick', f.nick.value.trim()); } catch {} }
+    editing = null; location.hash = 'b=u' + id;
+  } catch (err) { $('#fMsg').className = 'msg bad'; $('#fMsg').textContent = err.message; }
+  btn.disabled = false;
+};
+
+// ---------- 화면 바꾸기 ----------
+function route() {
+  const p = params();
+  const show = (v) => ['#vList', '#vDetail', '#vForm'].forEach((id) => $(id).classList.toggle('hidden', id !== v));
+  window.scrollTo(0, 0);
+  if (p.b) { show('#vDetail'); p.b[0] === 'u' ? showUser(p.b.slice(1)) : showReco(p.b); return; }
+  if ('new' in p) { editing = null; show('#vForm'); openForm(null); return; }
+  if (p.edit) { if (!editing || String(editing.id) !== p.edit) { location.hash = 'b=u' + p.edit; return; } show('#vForm'); openForm(editing); return; }
+  document.title = '한국어 빌드 모음 — 패스 오브 엑자일 2 (PoE2) 1.0 추천 빌드 · 유저 빌드';
+  show('#vList');
+  const nc = (p.c && clsOf(p.c)) ? p.c : '';
+  cls = nc; renderClsBar(); renderReco(); loadUsers();
+}
+window.addEventListener('hashchange', route);
+
+(async () => {
+  try { const r = await fetch('/builds-base.json?v=' + Date.now()); base = await r.json(); }
+  catch { try { const r = await fetch('/builds.json'); base = await r.json(); } catch { base = { classes: [], links: [] }; } }
+  route();
+})();
+})();
+</script>
+</body>
+</html>
