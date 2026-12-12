@@ -79,6 +79,32 @@ form .chips input{width:auto}
 form small{color:var(--dim);font-size:12px;display:block;margin-top:4px}
 .note{font-size:13px;color:var(--dim);background:var(--card2);border-radius:8px;padding:10px 12px;margin:6px 0 16px}
 footer{padding:40px 0 60px;color:var(--dim);font-size:13px;border-top:1px solid #241e16;margin-top:48px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0 8px}
+.bar .sp{flex:1}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--dim);font-family:inherit;font-size:15px;padding:6px 10px;cursor:pointer}
+.tabs button.on{color:var(--gold);border-bottom-color:var(--gold);font-weight:700}
+.search{display:flex;gap:6px}
+.search input{background:#120f0b;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 10px;font-family:inherit;font-size:14px;width:200px}
+.board{border-top:2px solid var(--gold);border-bottom:1px solid var(--line)}
+.brow{display:grid;grid-template-columns:62px 150px 1fr 120px 52px 62px;align-items:center;gap:8px;padding:10px 8px;border-bottom:1px solid #2a241b;font-size:14px;cursor:pointer}
+.brow:last-child{border-bottom:0}
+.brow:hover{background:#1c1813}
+.brow.head{cursor:default;color:var(--dim);font-size:13px;background:#1a1611;padding:8px}
+.brow.head:hover{background:#1a1611}
+.brow .c,.brow .n,.brow .l,.brow .d{color:var(--dim);font-size:13px}
+.brow .l,.brow .d{text-align:center}
+.brow .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brow .t b{font-weight:600;color:var(--text)}
+.brow .t .pob{display:inline-block;font-size:10px;border:1px solid #4f6b3e;color:var(--ok);border-radius:4px;padding:0 4px;margin-left:6px;vertical-align:2px}
+.brow .t .sk{color:var(--dim);font-size:12px;margin-left:6px}
+.mh{display:inline-block;font-size:11px;border-radius:4px;padding:1px 6px;text-align:center}
+.mh.u{background:#2c3a24;color:var(--ok)}
+.mh.r{background:#3a3020;color:var(--gold)}
+.bempty{padding:28px;text-align:center;color:var(--dim)}
+.pager{display:flex;justify-content:center;flex-wrap:wrap;gap:4px;margin-top:14px}
+.pager button{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:6px;min-width:34px;height:32px;cursor:pointer;font-family:inherit}
+.pager button.on{background:var(--gold);color:#1a140c;border-color:var(--gold);font-weight:700}
+@media(max-width:700px){.brow{grid-template-columns:46px 1fr auto;grid-template-areas:"m t t" "m c l";row-gap:2px}.brow .m{grid-area:m}.brow .t{grid-area:t;white-space:normal}.brow .c{grid-area:c}.brow .l{grid-area:l}.brow .n,.brow .d{display:none}.brow .c::after{content:attr(data-n)}.brow.head{display:none}.search input{width:140px}}
 .hidden{display:none!important}
 @media(max-width:640px){.nav a.m{padding:6px 8px;font-size:14px}.nav .logo{font-size:15px}form .row{grid-template-columns:1fr;gap:4px}form label{padding-top:0}form .pair{grid-template-columns:1fr}}
 </style>
@@ -100,16 +126,16 @@ footer{padding:40px 0 60px;color:var(--dim);font-size:13px;border-top:1px solid 
       <div style="margin-top:16px"><a class="btn" href="#new">+ 내 빌드 올리기</a></div>
     </header>
     <div class="cls" id="clsBar"></div>
-
-    <h2>추천 빌드 <span class="tag">외국 공략 한국어 소개</span></h2>
-    <p class="hint">maxroll · mobalytics 같은 외국 공략의 인기 1.0 빌드를 짧게 소개해요. 자세한 내용은 원래 공략에서 보세요.</p>
-    <div id="recoList" class="list"></div>
-
-    <h2>유저 빌드 <span class="tag ko">한국 유저</span><span class="sp"></span>
-      <span class="sort" id="sortBar"><button data-s="new" class="on">최신순</button><button data-s="like">추천순</button></span></h2>
-    <p class="hint">한국 유저가 직접 올린 빌드예요. 회원가입 없이 누구나 올릴 수 있어요.</p>
-    <div id="userList" class="list"></div>
-    <div class="more"><button class="btn ghost small hidden" id="moreBtn">더 보기</button></div>
+    <div class="bar">
+      <div class="tabs" id="kindBar"><button data-k="all" class="on">전체</button><button data-k="user">유저 빌드</button><button data-k="reco">추천 빌드</button></div>
+      <span class="sp"></span>
+      <span class="sort" id="sortBar"><button data-s="new" class="on">최신순</button><button data-s="like">추천순</button></span>
+      <form class="search" id="qForm"><input id="qIn" placeholder="빌드 이름·스킬·만든 사람" maxlength="40"><button class="btn small" type="submit">검색</button></form>
+    </div>
+    <div class="board" id="board"></div>
+    <div class="pager" id="pager"></div>
+    <p class="hint" style="margin-top:14px"><span class="mh u">유저</span> 한국 유저가 직접 올린 빌드 · <span class="mh r">추천</span> 외국 인기 공략을 한국어로 짧게 소개한 빌드</p>
+    <div id="emptyLinks"></div>
   </div>
 
   <!-- 자세히 -->
@@ -171,43 +197,80 @@ function renderClsBar() {
   $('#clsBar').innerHTML = `<button data-c="" class="${cls ? '' : 'on'}">전체</button>` + base.classes.map((c) => `<button data-c="${esc(c.id)}" class="${c.id === cls ? 'on' : ''}">${esc(c.ko)}${c.new ? '<span class="new">NEW</span>' : ''}</button>`).join('');
   $('#clsBar').querySelectorAll('button').forEach((b) => b.onclick = () => { location.hash = b.dataset.c ? 'c=' + b.dataset.c : ''; });
 }
-function renderReco() {
+const PER = 20;
+let kind = 'all', q = '', page = 1;
+const fmtDate = (t) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(t || ''); if (m) return (+m[2]) + '.' + m[3]; const d = new Date(t); if (isNaN(d)) return ''; const now = new Date(); return d.toDateString() === now.toDateString() ? String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') : (d.getMonth() + 1) + '.' + String(d.getDate()).padStart(2, '0'); };
+function recoRows() {
   const cs = cls ? [clsOf(cls)].filter(Boolean) : base.classes;
-  const items = [];
-  cs.forEach((c) => (c.builds || []).forEach((b, i) => { if (!b.user) items.push({ c, b, i }); }));
-  if (!items.length) {
-    const c = cls ? clsOf(cls) : null;
-    const links = c ? (c.links || []) : (base.links || []);
-    $('#recoList').innerHTML = `<div class="empty">${cls ? esc(c.ko) + ' 추천 빌드를 정리하고 있어요. 하루 두 번 새로 채워져요.' : '추천 빌드를 정리하고 있어요. 하루 두 번 새로 채워져요.'}<br>그동안 아래 사이트에서 찾아보세요.<br>${links.map((l) => safeUrl(l.url) ? `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>` : '').join('')}</div>`;
-    return;
-  }
-  $('#recoList').innerHTML = items.map(({ c, b, i }) => `<div class="bcard" data-k="r${esc(c.id)}.${i}">
-    <div class="nm">${esc(b.name)}${(b.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
-    <div class="sub">${esc(c.ko)} · ${esc(ascKo(c, b.asc))}${b.skill ? ' · ' + esc(b.skill) : ''}</div>
-    ${b.desc ? `<div class="ds">${esc(b.desc)}</div>` : ''}
-    <div class="ft"><span>${b.author ? '만든 사람 ' + esc(b.author) : ''}</span>${b.pob ? '<span>PoB 있음</span>' : ''}</div></div>`).join('');
-  $('#recoList').querySelectorAll('.bcard').forEach((el) => el.onclick = () => { location.hash = 'b=' + el.dataset.k; });
+  const out = []; const qq = q.toLowerCase();
+  cs.forEach((c) => (c.builds || []).forEach((b, i) => {
+    if (b.user) return;
+    if (qq && ![b.name, b.skill, b.author].some((x) => String(x || '').toLowerCase().includes(qq))) return;
+    out.push({ r: true, key: 'r' + c.id + '.' + i, c, name: b.name, skill: b.skill, asc: b.asc, nick: b.author || '', likes: null, pob: !!b.pob, date: base.updated || '' });
+  }));
+  return out;
 }
-async function loadUsers(append) {
-  if (!append) { offset = 0; $('#userList').innerHTML = '<div class="empty">불러오는 중…</div>'; }
+async function userPage(offset, limit) {
+  if (limit <= 0) return { rows: [], total: await userTotal() };
+  const rows = await rpc('board_builds', { p_cls: cls || null, p_sort: sort, p_q: q || null, p_limit: limit, p_offset: offset });
+  const total = rows.length ? +rows[0].total : await userTotal();
+  return { rows: rows.map((u) => ({ r: false, key: 'u' + u.id, c: clsOf(u.cls), cls: u.cls, name: u.name, skill: u.skill, asc: u.asc_name, nick: u.nick, likes: u.likes, pob: u.has_pob, date: u.created_at })), total };
+}
+let totalCache = null;
+async function userTotal() { if (totalCache != null) return totalCache; const r = await rpc('board_builds', { p_cls: cls || null, p_sort: sort, p_q: q || null, p_limit: 1, p_offset: 0 }); return (totalCache = r.length ? +r[0].total : 0); }
+function rowHtml(x) {
+  const ck = x.c ? x.c.ko : (x.cls || '');
+  const ak = x.asc ? ascKo(x.c, x.asc) : '';
+  return `<div class="brow" data-k="${esc(x.key)}">
+    <span class="m"><span class="mh ${x.r ? 'r' : 'u'}">${x.r ? '추천' : '유저'}</span></span>
+    <span class="c" data-n=" · ${esc(x.nick)}">${esc(ck)}${ak ? ' · ' + esc(ak) : ''}</span>
+    <span class="t"><b>${esc(x.name)}</b>${x.pob ? '<span class="pob">PoB</span>' : ''}${x.skill ? `<span class="sk">${esc(x.skill)}</span>` : ''}</span>
+    <span class="n">${esc(x.nick)}</span>
+    <span class="l">${x.likes == null ? '-' : '👍 ' + x.likes}</span>
+    <span class="d">${esc(fmtDate(x.date))}</span></div>`;
+}
+async function renderBoard() {
+  $('#board').innerHTML = '<div class="bempty">불러오는 중…</div>'; $('#pager').innerHTML = '';
+  $('#sortBar').classList.toggle('hidden', kind === 'reco');
+  const off = (page - 1) * PER;
+  let items = [], total = 0, err = '';
   try {
-    const rows = await rpc('list_builds', { p_cls: cls || null, p_sort: sort, p_limit: 30, p_offset: offset });
-    offset += rows.length;
-    const html = rows.map((u) => { const c = clsOf(u.cls); return `<div class="bcard" data-id="${u.id}">
-      <div class="nm">${esc(u.name)}<span class="tag ko">한국 유저</span>${(u.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
-      <div class="sub">${esc(c ? c.ko : u.cls)}${u.asc_name ? ' · ' + esc(ascKo(c, u.asc_name)) : ''}${u.skill ? ' · ' + esc(u.skill) : ''}</div>
-      ${u.descr ? `<div class="ds">${esc(u.descr)}</div>` : ''}
-      <div class="ft"><span>${esc(u.nick)}</span><span>${ago(u.created_at)}</span><span>추천 ${u.likes}</span></div></div>`; }).join('');
-    if (!append) $('#userList').innerHTML = html || `<div class="empty">아직 ${cls ? esc(clsOf(cls).ko) + ' ' : ''}유저 빌드가 없어요. 첫 번째로 <a href="#new">빌드를 올려 보세요</a>!</div>`;
-    else $('#userList').insertAdjacentHTML('beforeend', html);
-    $('#userList').querySelectorAll('.bcard[data-id]').forEach((el) => el.onclick = () => { location.hash = 'b=u' + el.dataset.id; });
-    $('#moreBtn').classList.toggle('hidden', rows.length < 30);
+    if (kind === 'reco') { const rr = recoRows(); total = rr.length; items = rr.slice(off, off + PER); }
+    else if (kind === 'user') { const u = await userPage(off, PER); total = u.total; items = u.rows; }
+    else {
+      const rr = recoRows(); const ut = await userTotal(); total = ut + rr.length;
+      if (off < ut) { const u = await userPage(off, PER); items = u.rows; }
+      const need = PER - items.length; const rstart = Math.max(0, off - ut);
+      if (need > 0) items = items.concat(rr.slice(rstart, rstart + need));
+    }
   } catch (e) {
-    if (!append) $('#userList').innerHTML = `<div class="empty">유저 빌드를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요. (${esc(e.message)})</div>`;
+    err = e.message;
+    if (kind === 'all') { const rr = recoRows(); total = rr.length; items = rr.slice(off, off + PER); }
   }
+  const head = `<div class="brow head"><span>말머리</span><span>직업</span><span>빌드 이름</span><span>만든 사람</span><span style="text-align:center">추천</span><span style="text-align:center">날짜</span></div>`;
+  let body = items.map(rowHtml).join('');
+  if (!items.length) body = `<div class="bempty">${err ? '유저 빌드를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요. (' + esc(err) + ')' : q ? '검색 결과가 없어요.' : kind === 'reco' ? '추천 빌드를 정리하고 있어요. 하루 두 번 새로 채워져요.' : '아직 올라온 빌드가 없어요. 첫 번째로 <a href="#new">빌드를 올려 보세요</a>!'}</div>`;
+  else if (err) body = `<div class="bempty" style="padding:10px">유저 빌드를 불러오지 못해 추천 빌드만 보여요.</div>` + body;
+  $('#board').innerHTML = head + body;
+  $('#board').querySelectorAll('.brow[data-k]').forEach((el) => el.onclick = () => { location.hash = 'b=' + el.dataset.k; });
+  // 페이지 번호
+  const pages = Math.max(1, Math.ceil(total / PER));
+  if (pages > 1) {
+    const s0 = Math.max(1, Math.min(page - 4, pages - 9)), s1 = Math.min(pages, s0 + 9);
+    let h = page > 1 ? `<button data-p="${page - 1}">‹</button>` : '';
+    for (let i = s0; i <= s1; i++) h += `<button data-p="${i}" class="${i === page ? 'on' : ''}">${i}</button>`;
+    if (page < pages) h += `<button data-p="${page + 1}">›</button>`;
+    $('#pager').innerHTML = h;
+    $('#pager').querySelectorAll('button').forEach((b) => b.onclick = () => { page = +b.dataset.p; renderBoard(); window.scrollTo(0, $('#clsBar').offsetTop - 70); });
+  }
+  // 빌드가 적을 때 외국 사이트 바로가기
+  const c = cls ? clsOf(cls) : null; const links = c ? (c.links || []) : (base.links || []);
+  $('#emptyLinks').innerHTML = links.length ? `<p class="hint">더 찾아보기: ${links.map((l) => safeUrl(l.url) ? `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>` : '').join(' · ')}</p>` : '';
 }
-$('#moreBtn').onclick = () => loadUsers(true);
-$('#sortBar').querySelectorAll('button').forEach((b) => b.onclick = () => { sort = b.dataset.s; $('#sortBar').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); loadUsers(); });
+function resetList() { page = 1; totalCache = null; renderBoard(); }
+$('#kindBar').querySelectorAll('button').forEach((b) => b.onclick = () => { kind = b.dataset.k; $('#kindBar').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); resetList(); });
+$('#sortBar').querySelectorAll('button').forEach((b) => b.onclick = () => { sort = b.dataset.s; $('#sortBar').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); resetList(); });
+$('#qForm').onsubmit = (e) => { e.preventDefault(); q = $('#qIn').value.trim(); resetList(); };
 
 // ---------- 자세히 ----------
 function howTo() {
@@ -321,7 +384,7 @@ function route() {
   document.title = '한국어 빌드 모음 — 패스 오브 엑자일 2 (PoE2) 1.0 추천 빌드 · 유저 빌드';
   show('#vList');
   const nc = (p.c && clsOf(p.c)) ? p.c : '';
-  cls = nc; renderClsBar(); renderReco(); loadUsers();
+  if (nc !== cls) { cls = nc; page = 1; totalCache = null; } renderClsBar(); renderBoard();
 }
 window.addEventListener('hashchange', route);
 
