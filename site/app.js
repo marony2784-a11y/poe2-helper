@@ -13,3 +13,17 @@
   }).catch(function(){});
 })();
 // 소통방 버튼은 링크가 정해질 때까지 숨겨 둬요 (#community 는 display:none)
+// 맨 위 "최신 버전" 상자: 공지 파일(notice.json)에서 버전·날짜·내용을 가져와요
+(function(){
+  fetch('/notice.json?v='+Date.now()).then(function(r){return r.json();}).then(function(n){
+    if(!n||!n.latest) return;
+    var v=document.getElementById('newVer'), d=document.getElementById('newDate'), box=document.getElementById('whatsnew');
+    if(!v||!box) return;
+    var shown=(v.textContent.match(/[\d.]+/)||[''])[0];
+    v.textContent='최신 '+n.latest;
+    if(d) d.textContent=n.date?'('+n.date+')':'';
+    if(n.latest!==shown&&n.latestNote){ // 홈페이지 글보다 새 버전이면 공지 내용으로 바꿔 보여 줘요
+      var ul=box.querySelector('ul'); if(ul){ul.innerHTML='';n.latestNote.split(/,\s*/).forEach(function(t){var li=document.createElement('li');li.textContent=t;ul.appendChild(li);});}
+    }
+  }).catch(function(){});
+})();

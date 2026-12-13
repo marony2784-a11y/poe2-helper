@@ -65,12 +65,41 @@ footer .other{display:inline-block;margin-top:10px;padding:8px 14px;border:1px s
 .topnav a.dl{background:var(--gold);color:#1a140c;font-weight:700}
 .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);margin-left:8px}
 @media(max-width:640px){.topnav a.m{padding:6px 8px;font-size:14px}.topnav .logo{font-size:15px}.btn.ghost{margin:10px 0 0}}
+.new{max-width:680px;margin:22px auto 0;text-align:left;background:#1d1811;border:1px solid #5a4728;border-radius:12px;padding:14px 18px;font-size:15px}
+.new b.v{color:var(--gold)}
+.new ul{margin:6px 0 0;padding-left:20px;color:#d6ccba}
+.new a{font-size:14px}
+.howto{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:22px}
+.howto h3{font-size:21px;margin:0 0 4px;color:var(--gold)}
+.howto .what{margin:0 0 12px;color:#d6ccba}
+.howto .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.howto ol{margin:0;padding-left:22px}
+.howto ol li{margin-bottom:6px}
+.howto .tip{margin-top:10px;font-size:14px;color:var(--dim);border-left:3px solid var(--line);padding-left:10px}
+.howto img{width:100%;border-radius:8px;border:1px solid var(--line);display:block}
+.howto img+img{margin-top:10px}
+.howto figcaption{font-size:13px;color:var(--dim);margin-top:4px}
+kbd{display:inline-block;background:#2b241a;border:1px solid #5a4a32;border-bottom-width:2px;border-radius:5px;padding:0 6px;font-family:inherit;font-size:.92em;color:var(--gold);white-space:nowrap}
+table.keys{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+table.keys td,table.keys th{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.keys th{color:var(--dim);font-weight:600;font-size:14px}
+table.keys td:first-child{white-space:nowrap;width:1%}
+.log h3{font-size:18px;margin:22px 0 6px}
+.log h3 span{font-size:13px;color:var(--dim);font-weight:400;margin-left:6px}
+.log ul{margin:0;padding-left:22px;color:#d6ccba}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.toc a{border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px;text-decoration:none;color:var(--text)}
+.warn{background:#2a1a10;border:1px solid #7a4a28;border-radius:10px;padding:12px 16px;color:#ffd9a8;margin:0 0 22px}
+@media(max-width:760px){.howto .cols{grid-template-columns:1fr}}
+.topnav a{white-space:nowrap}
+@media(max-width:430px){.topnav .wrap{gap:2px;padding:0 10px}.topnav a.m{padding:6px 7px;font-size:13px}.topnav .logo{font-size:14px}}
 </style>
 </head>
 <body>
 <nav class="topnav"><div class="wrap">
   <a class="logo" href="/">PoE2 도우미</a>
   <a class="m on" href="/">프로그램</a>
+  <a class="m" href="#howto">사용법</a>
   <a class="m" href="/builds">빌드 모음</a>
   <a class="m dl" href="https://github.com/marony2784-a11y/poe2-helper/releases/latest/download/PoE2Helper-win64.zip">다운로드</a>
 </div></nav>
@@ -82,63 +111,215 @@ footer .other{display:inline-block;margin-top:10px;padding:8px 14px;border:1px s
     <p class="sub">패스 오브 엑자일 2, 너무 어려워서 그만두셨나요?<br>트리는 <b>순서대로</b>, 아이템은 <b>바꿀지 말지</b>, 퀘스트는 <b>다음에 뭘 할지</b> 알려 드려요.</p>
     <a id="dl" class="btn" href="https://github.com/marony2784-a11y/poe2-helper/releases/latest/download/PoE2Helper-win64.zip">다운로드</a><a class="btn ghost" href="/builds">한국어 빌드 모음</a>
     <div class="meta" id="dlmeta">Windows 10/11 · 설치 후 바로 사용</div>
+    <div class="new" id="whatsnew">
+      <b class="v" id="newVer">최신 0.9.2</b> <span style="color:var(--dim)" id="newDate">(12/13)</span> — 이번에 바뀐 점
+      <ul>
+        <li>게임 화면 왼쪽 위에 <b>단축키 안내 줄</b> (<kbd>F9</kbd>로 켜고 끄기)</li>
+        <li>퀘스트 체크 <b>일부 자동</b> (다음 지역으로 가면 지난 지역 할 일 체크)</li>
+        <li>카카오판에서 게임 안 단축키가 안 먹던 문제 해결 (관리자 권한 알림)</li>
+        <li>다음 버전부터 프로그램 안에서 <b>[지금 업데이트]</b> 단추 하나로 업데이트</li>
+      </ul>
+      <a href="#updates">업데이트 소식 전체 보기 →</a>
+    </div>
     <img onerror="this.remove()" src="https://cdn.jsdelivr.net/gh/marony2784-a11y/poe2-helper@main/site/img/tree.webp" alt="PoE2 도우미 패시브 트리 화면 — 찍을 순서가 번호로 표시됨" width="680" height="417">
   </div>
 </header>
 
 <main>
-<section id="features">
+<section id="start">
   <div class="wrap">
-    <h2>이런 걸 해 줘요</h2>
-    <p class="lead">게임 파일을 건드리지 않고, 화면 옆에서 알려 주기만 하는 도우미예요.</p>
+    <h2>처음 쓰는 순서</h2>
+    <p class="lead">처음 받았다면 이 순서대로만 따라 해 보세요. 자세한 사용법은 아래 <a href="#howto">기능별 사용법</a>에 있어요.</p>
+    <ol class="steps">
+      <li><b>설치하고 켜기</b> — 압축을 풀고 <b>PoE2Helper.exe</b>를 실행해요. (<a href="#install">설치 방법</a>)</li>
+      <li><b>게임 화면 모드 바꾸기</b> — 게임 설정 → 그래픽 → 화면 모드를 <b>테두리 없는 창</b>으로 해 주세요. 전체 화면이면 게임 위 안내창이 안 보여요.</li>
+      <li><b>카카오판이면 관리자로 켜기</b> — 게임을 켰을 때 도우미 위쪽에 주황색 알림이 뜨면 <b>[관리자로 다시 켜기]</b> → 윈도우가 물어보면 <b>[예]</b>. 이걸 안 하면 게임 안에서 단축키가 안 먹어요.</li>
+      <li><b>빌드 고르기</b> — <b>[추천 빌드]</b> 탭 → 직업 → 마음에 드는 빌드의 <b>[트리로 가져오기]</b>.</li>
+      <li><b>트리 보면서 찍기</b> — <b>[빌드 · 트리]</b> 탭에서 번호 순서대로 게임에서 찍어요. 원하면 <b>[게임 빌드 플래너로 보내기]</b>로 게임 안에서도 볼 수 있어요.</li>
+      <li><b>게임하면서 안내 보기</b> — 게임 위에 지금 지역에서 할 일이 떠요. 끝낸 일은 <kbd>F8</kbd>로 체크해요.</li>
+      <li><b>아이템 줍고 비교하기</b> — 끼고 있는 장비를 한 번 등록해 두고, 새 아이템에 <kbd>Ctrl</kbd>+<kbd>C</kbd>를 누르면 바꿀지 알려 줘요.</li>
+      <li><b>필터 켜기</b> — <b>[아이템 필터]</b>에서 만들고, 게임 설정에서 "PoE2Helper"를 고르면 내 빌드 아이템이 눈에 띄어요.</li>
+    </ol>
+  </div>
+</section>
 
-    <div class="feat">
-      <div class="txt"><h3>① 직업만 고르면 추천 빌드</h3>
-      <p>뭘 키울지 모르겠다면 <b>[추천 빌드]</b> 탭에서 직업을 누르세요. 그 직업의 추천 빌드가 나오고, <b>[트리로 가져오기]</b> 한 번이면 찍는 순서·스킬·전직·아이템까지 바로 볼 수 있어요. 1.0 새 직업은 오픈 후 추가돼요. 빌드 목록은 프로그램을 다시 받지 않아도 자동으로 새로 받아 와요.</p></div>
-      <img onerror="this.remove()" src="https://cdn.jsdelivr.net/gh/marony2784-a11y/poe2-helper@main/site/img/reco.webp" alt="직업별 추천 빌드 고르기 화면" loading="lazy">
+<section id="howto">
+  <div class="wrap">
+    <h2>기능별 사용법</h2>
+    <p class="lead">게임 파일을 건드리지 않고, 화면 옆과 게임 위에서 알려 주기만 하는 도우미예요. 기능마다 어떻게 쓰는지 정리했어요.</p>
+    <div class="toc">
+      <a href="#h-reco">추천 빌드</a><a href="#h-tree">패시브 트리</a><a href="#h-planner">게임 빌드 플래너</a><a href="#h-gem">스킬·젬</a><a href="#h-item">아이템 비교</a><a href="#h-price">시세</a><a href="#h-guide">퀘스트 안내</a><a href="#h-filter">아이템 필터</a><a href="#h-overlay">게임 위 안내창</a><a href="#h-web">웹 빌드 모음</a>
     </div>
 
-    <div class="feat">
-      <div class="txt"><h3>② 패시브 트리, 순서대로 미리 찍기</h3>
-      <p>빌드를 고르면 어떤 노드를 <b>몇 번째로</b> 찍을지 번호로 보여 줘요. 노드 이름과 효과는 게임과 같은 한글로 나오고, 레벨 구간별로 나눠서 볼 수 있어요. 고른 빌드는 버튼 하나로 <b>게임 안 빌드 플래너</b>에 보낼 수 있어요.</p></div>
-      <img onerror="this.remove()" src="https://cdn.jsdelivr.net/gh/marony2784-a11y/poe2-helper@main/site/img/tree.webp" alt="패시브 트리 순서 보기" loading="lazy">
+    <div class="howto" id="h-reco">
+      <h3>① 추천 빌드 — 뭘 키울지 모를 때</h3>
+      <p class="what">직업만 고르면 1.0 추천 빌드와 공략 링크가 나와요. 목록은 프로그램을 다시 받지 않아도 자동으로 새로 채워져요.</p>
+      <div class="cols"><div>
+        <ol>
+          <li>위쪽 <b>[추천 빌드]</b> 탭을 눌러요.</li>
+          <li>왼쪽에서 <b>직업</b>을 눌러요.</li>
+          <li>오른쪽 빌드 중 마음에 드는 걸 골라 <b>[트리로 가져오기]</b>를 눌러요. 찍는 순서·스킬·전직이 바로 열려요.</li>
+          <li>[트리로 가져오기]가 없는 빌드는 <b>[공략 페이지]</b>에서 자세히 볼 수 있어요.</li>
+        </ol>
+        <p class="tip">"리그 시작" 표시가 있는 빌드가 처음 시작하기 쉬운 빌드예요. 한국 유저가 <a href="/builds">빌드 모음</a>에 올린 빌드도 여기 같이 떠요.</p>
+      </div><figure style="margin:0"><img src="https://cdn.jsdelivr.net/gh/marony2784-a11y/poe2-helper@bad35f56e36f8c771ab98236cd9cd6df690bde1e/site/img/guide/reco.webp" alt="추천 빌드 화면 — 직업을 고르면 빌드 목록이 나옴" loading="lazy"></figure></div>
     </div>
 
-    <div class="feat">
-      <div class="txt"><h3>③ 스킬·보조 젬·아이템 한눈에</h3>
-      <p>그 빌드가 어떤 스킬에 어떤 보조 젬을 연결하는지, 어떤 장비를 노리면 되는지 한글로 정리해 보여 줘요.</p></div>
-      <img onerror="this.remove()" src="https://cdn.jsdelivr.net/gh/marony2784-a11y/poe2-helper@main/site/img/skills.webp" alt="스킬과 보조 젬 연결" loading="lazy">
+    <div class="howto" id="h-tree">
+      <h3>② 패시브 트리 — 순서대로 미리 찍어 보기</h3>
+      <p class="what">어떤 칸을 몇 번째로 찍을지 번호로 보여 줘요. 칸 이름과 효과는 게임과 같은 한글이에요.</p>
+      <div class="cols"><div>
+        <ol>
+          <li><b>[빌드 · 트리]</b> 탭 → 위쪽 <b>빌드 고르기</b>에서 빌드를 골라요.</li>
+          <li>왼쪽 <b>[찍는 순서]</b>에 번호대로 칸이 나와요. 누르면 트리에서 그 칸으로 이동해요.</li>
+          <li><b>1-14, 15-23…</b> 같은 레벨 구간 단추로 지금 레벨에 찍을 것만 볼 수 있어요.</li>
+          <li><b>[전직]</b>에서는 어센던시 칸 찍는 순서를 볼 수 있어요.</li>
+        </ol>
+        <p class="tip">다른 사이트 빌드는 <b>[PoB 코드·링크]</b>에 maxroll·pobb.in·poe.ninja 링크나 PoB 코드를 붙여 넣으면 돼요. <b>[직접 찍기]</b>로 내 트리를 만들 수도 있어요. (트리에서 클릭: 길 찍기 · 오른쪽 클릭: 빼기 · 휠: 확대)</p>
+      </div><figure style="margin:0"><img src="https://cdn.jsdelivr.net/gh/marony2784-a11y/poe2-helper@bad35f56e36f8c771ab98236cd9cd6df690bde1e/site/img/guide/tree.webp" alt="패시브 트리 — 찍을 순서가 번호로 표시됨" loading="lazy"></figure></div>
     </div>
 
-    <div class="feat">
-      <div class="txt"><h3>④ Ctrl+C 한 번이면 "바꾸세요 / 버리세요"</h3>
-      <p>게임에서 아이템에 마우스를 올리고 <b>Ctrl+C</b>만 누르면, 지금 끼고 있는 것과 비교해서 바꿀지 알려 줘요. 처음 착용한 장비는 자동으로 기억해요.</p></div>
-      <img onerror="this.remove()" src="https://cdn.jsdelivr.net/gh/marony2784-a11y/poe2-helper@main/site/img/item.webp" alt="아이템 비교 결과" loading="lazy">
+    <div class="howto" id="h-planner">
+      <h3>③ 게임 빌드 플래너로 보내기 — 게임 안에서 트리 보기</h3>
+      <p class="what">고른 빌드를 게임에 있는 "빌드 플래너"로 보내서, 게임 안 트리에서도 찍을 칸이 표시되게 해요.</p>
+      <ol>
+        <li><b>[빌드 · 트리]</b>에서 빌드를 고르고 <b>[게임 빌드 플래너로 보내기]</b>를 눌러요.</li>
+        <li>게임에서 패시브 트리 창을 열고, 왼쪽 위 아이콘 → <b>빌드 플래너</b>에서 보낸 빌드를 골라요.</li>
+        <li>다 쓴 빌드는 <b>[빌드 지우기]</b> 한 번이면 게임에 보낸 파일까지 같이 지워져요.</li>
+      </ol>
+      <p class="tip">게임에 "없음"으로 뜨면 0.9.1 이상으로 업데이트해 주세요. (문서 폴더가 OneDrive일 때 생기던 문제를 고쳤어요)</p>
     </div>
 
-    <div class="feat">
-      <div class="txt"><h3>⑤ 게임 위에 퀘스트 안내</h3>
-      <p>지금 있는 지역을 알아서 알아채고, 게임 화면 위에 <b>다음에 할 일</b>을 작게 띄워 줘요. 클릭은 그대로 게임으로 넘어가서 방해되지 않아요.</p></div>
-      <img onerror="this.remove()" src="https://cdn.jsdelivr.net/gh/marony2784-a11y/poe2-helper@main/site/img/guide.webp" alt="퀘스트 안내 오버레이" loading="lazy">
+    <div class="howto" id="h-gem">
+      <h3>④ 스킬·젬 — 무슨 젬을 어떤 순서로</h3>
+      <p class="what">빌드가 쓰는 스킬과 보조 젬을, 배우는 순서대로 보여 줘요. 게임 위 안내창에도 "다음에 배울 젬"이 떠요.</p>
+      <div class="cols"><div>
+        <ol>
+          <li><b>[빌드 · 트리]</b> → <b>[스킬 연결]</b>을 누르면 맨 위에 <b>젬 새기는 순서</b>가 나와요.</li>
+          <li>게임에서 <b>미가공 젬</b>을 주우면 그 젬에 마우스를 올리고 <kbd>Ctrl</kbd>+<kbd>C</kbd> → 게임 위에 "이걸로 ○○을 새기세요"가 떠요.</li>
+          <li>젬을 새긴 뒤 그 젬에 <kbd>Ctrl</kbd>+<kbd>C</kbd>를 하면 <b>배운 걸로 자동 체크</b>되고, 다음 젬으로 넘어가요. 직접 체크칸을 눌러도 돼요.</li>
+        </ol>
+      </div><figure style="margin:0"><img src="https://cdn.jsdelivr.net/gh/marony2784-a11y/poe2-helper@bad35f56e36f8c771ab98236cd9cd6df690bde1e/site/img/guide/gems.webp" alt="젬 새기는 순서표" loading="lazy" style="max-width:420px"></figure></div>
     </div>
 
-    <div class="feat">
-      <div class="txt"><h3>⑥ 내 빌드에 맞춘 아이템 필터</h3>
-      <p>유명한 NeverSink 필터를 바탕으로, 내 빌드에 필요한 무기·장비가 땅에 떨어지면 <b>눈에 띄게</b> 바꿔 줘요. 잡동사니는 숨겨서 줍는 시간을 줄여 줘요.</p></div>
-      <img onerror="this.remove()" src="https://cdn.jsdelivr.net/gh/marony2784-a11y/poe2-helper@main/site/img/filter.webp" alt="빌드 맞춤 아이템 필터 만들기" loading="lazy">
+    <div class="howto" id="h-item">
+      <h3>⑤ 아이템 비교 — "바꾸세요 / 버리세요"</h3>
+      <p class="what">주운 아이템이 지금 낀 것보다 좋은지, 어떤 옵션이 좋아지고 나빠지는지 알려 줘요. 빌드를 골라 두면 그 빌드 기준으로 비교해요.</p>
+      <div class="cols"><div>
+        <ol>
+          <li><b>먼저 지금 끼고 있는 장비를 등록해요.</b> (부위마다 처음 한 번만)<br>게임에서 끼고 있는 장비에 마우스를 올리고 <kbd>Ctrl</kbd>+<kbd>C</kbd>를 <b>두 번 빠르게</b> 누르면 등록돼요. <kbd>Ctrl</kbd>+<kbd>C</kbd> 후 <kbd>F6</kbd>를 눌러도 돼요.</li>
+          <li>새로 주운 아이템에 마우스를 올리고 <kbd>Ctrl</kbd>+<kbd>C</kbd>를 한 번 눌러요.</li>
+          <li>게임 위에 <b>바꾸세요 / 버리세요 / 비슷해요</b>와 옵션 차이가 떠요.</li>
+          <li>바꿔 끼었다면 그 아이템을 다시 등록해 주세요. (<kbd>Ctrl</kbd>+<kbd>C</kbd> 두 번)</li>
+        </ol>
+        <p class="tip">빨간 경고(예: "냉기 저항 -20%")는 바꾼 뒤 저항이 모자라지 않은지 확인하라는 뜻이에요. 등록한 장비는 <b>[아이템 확인]</b> 탭에서 보고 지울 수 있어요.</p>
+      </div><figure style="margin:0"><img src="https://cdn.jsdelivr.net/gh/marony2784-a11y/poe2-helper@bad35f56e36f8c771ab98236cd9cd6df690bde1e/site/img/guide/ov_item.webp" alt="게임 위에 뜨는 아이템 비교 결과" loading="lazy" style="max-width:380px"><img src="https://cdn.jsdelivr.net/gh/marony2784-a11y/poe2-helper@bad35f56e36f8c771ab98236cd9cd6df690bde1e/site/img/guide/item.webp" alt="아이템 확인 탭" loading="lazy"></figure></div>
     </div>
 
-    <div class="grid3">
-      <div class="card"><b>다른 사이트 빌드 가져오기</b><br>PoB 코드나 maxroll·pobb.in·poe.ninja 링크를 붙여 넣으면 바로 불러와요.</div>
-      <div class="card"><b>.build 파일 자동 인식</b><br>빌드 파일을 다운로드하면 알아서 목록에 넣고 "게임에 적용" 버튼을 띄워 줘요.</div>
-      <div class="card"><b>단축키 바꾸기</b><br>키가 다른 프로그램과 겹치면 설정에서 원하는 키로 바꿀 수 있어요.</div>
-      <div class="card"><b>Ctrl+D 시세 확인</b><br>아이템에 Ctrl+C 후 Ctrl+D를 누르면 거래소에서 비슷한 매물 가격을 찾아 게임 위에 보여 줘요. 카카오 거래소 지원.</div>
-      <div class="card"><b>화폐 시세표</b><br>오브·룬·에센스 같은 화폐가 지금 얼마인지 한글로 한눈에 볼 수 있어요.</div>
-      <div class="card"><b>미가공 젬 안내</b><br>미가공 젬을 주워서 Ctrl+C 하면 내 빌드에 뭘 새기면 되는지 알려 줘요.</div>
-      <div class="card"><b>전직 트리 순서</b><br>전직(어센던시) 칸을 몇 번째로 찍을지 번호로 보여 줘요.</div>
-      <div class="card"><b>게임 위 창 옮기기</b><br>게임 위에 뜨는 안내 창을 마우스로 원하는 곳에 옮기고 크기도 바꿀 수 있어요.</div>
-      <div class="card"><b>빌드 정리</b><br>다 쓴 빌드는 지우기 한 번이면 게임 빌드 플래너에 보낸 파일까지 같이 지워져요.</div>
+    <div class="howto" id="h-price">
+      <h3>⑥ 시세 확인 — 이거 얼마야?</h3>
+      <p class="what">아이템과 비슷한 매물을 거래소에서 찾아 가격을 보여 줘요. 카카오 거래소도 돼요.</p>
+      <ol>
+        <li>아이템에 마우스를 올리고 <kbd>Ctrl</kbd>+<kbd>C</kbd>를 눌러요.</li>
+        <li>이어서 <kbd>Ctrl</kbd>+<kbd>D</kbd>를 누르면 게임 위에 시세가 떠요.</li>
+        <li>오브·룬·에센스 같은 <b>화폐 시세</b>는 <b>[시세]</b> 탭에서 한눈에 볼 수 있어요.</li>
+      </ol>
+      <p class="tip">거래소 서버는 <b>[시세]</b> 탭에서 고를 수 있어요 (자동·카카오·국제). 너무 자주 찾으면 거래소가 잠깐 막는데, 그때는 기다릴 시간을 알려 줘요. 화폐·유니크 시세는 국제 서버 기준이라 카카오와 조금 다를 수 있어요.</p>
     </div>
+
+    <div class="howto" id="h-guide">
+      <h3>⑦ 퀘스트 안내 — 다음에 뭘 해야 하지?</h3>
+      <p class="what">지금 있는 지역을 알아서 알아채고, 그 지역에서 할 일을 게임 위에 띄워 줘요. (1~4막, 5·6막은 추가 예정)</p>
+      <div class="cols"><div>
+        <ol>
+          <li>게임을 켜고 지역에 들어가면 안내창에 할 일이 떠요. 자동으로 안 뜨면 <b>[설정]</b>에서 게임 폴더 <code>logs</code> 안의 <code>Client.txt</code>(카카오는 <code>KakaoClient.txt</code>)를 골라 주세요.</li>
+          <li>할 일을 끝내면 <kbd>F8</kbd>을 눌러 체크해요. ▶가 다음 할 일로 넘어가요.</li>
+          <li><b>자동 체크</b>: 다음 지역으로 넘어가면 떠난 지역에 남은 할 일이 체크돼요. 말풍선으로 말을 거는 NPC(예: 다친 남자)와 대화해도 체크돼요.</li>
+          <li>렌리처럼 <b>대화창으로 받는 퀘스트</b>는 게임 기록에 안 남아서 자동이 안 돼요. <kbd>F8</kbd>로 넘기거나 다음 지역으로 가면 돼요.</li>
+          <li>새 캐릭터로 첫 지역(강둑)에 들어가면 체크가 처음으로 돌아가요. 전체 목록은 <b>[퀘스트 안내]</b> 탭에서 보고 고칠 수 있어요.</li>
+        </ol>
+      </div><figure style="margin:0"><img src="https://cdn.jsdelivr.net/gh/marony2784-a11y/poe2-helper@bad35f56e36f8c771ab98236cd9cd6df690bde1e/site/img/guide/ov_guide.webp" alt="게임 위 퀘스트 안내창" loading="lazy" style="max-width:380px"><img src="https://cdn.jsdelivr.net/gh/marony2784-a11y/poe2-helper@bad35f56e36f8c771ab98236cd9cd6df690bde1e/site/img/guide/guide.webp" alt="퀘스트 안내 탭" loading="lazy"></figure></div>
+    </div>
+
+    <div class="howto" id="h-filter">
+      <h3>⑧ 아이템 필터 — 내 빌드 아이템만 눈에 띄게</h3>
+      <p class="what">많이 쓰는 NeverSink 필터를 바탕으로, 내 빌드에 쓰는 무기·고유 아이템을 크게 보여 주고 잡템은 숨겨요. 게임이 공식으로 지원하는 기능이에요.</p>
+      <div class="cols"><div>
+        <ol>
+          <li>먼저 <b>[빌드 · 트리]</b>에서 빌드를 골라 둬요.</li>
+          <li><b>[아이템 필터]</b> 탭 → <b>얼마나 숨길지</b> 고르기 (처음이면 "보통") → 강조할 무기 종류 확인 → <b>[필터 만들기]</b>.</li>
+          <li>게임에서 <b>설정 → 게임 → 아이템 필터</b> → 목록에서 <b>PoE2Helper</b>를 고르고 저장해요. (처음 한 번만)</li>
+          <li>빌드를 바꿔서 다시 만들면 게임의 필터 옆 <b>↻</b> 단추만 누르면 돼요.</li>
+        </ol>
+        <p class="tip">주황 + 소리 + 빛기둥: 내 빌드에 쓰는 고유 아이템 · 하늘색 테두리 + 소리: 내 무기 종류의 희귀 아이템</p>
+      </div><figure style="margin:0"><img src="https://cdn.jsdelivr.net/gh/marony2784-a11y/poe2-helper@bad35f56e36f8c771ab98236cd9cd6df690bde1e/site/img/guide/filter.webp" alt="아이템 필터 만들기 화면" loading="lazy"></figure></div>
+    </div>
+
+    <div class="howto" id="h-overlay">
+      <h3>⑨ 게임 위 안내창 — 옮기기·크기·숨기기</h3>
+      <p class="what">게임 위에 뜨는 작은 창이에요. 클릭은 그대로 게임으로 넘어가서 플레이를 방해하지 않아요.</p>
+      <div class="cols"><div>
+        <ol>
+          <li><b>옮기기·크기 바꾸기</b>: 안내창에 마우스를 올리면 위쪽에 <b>⠿ 옮기기</b>, 오른쪽 아래에 <b>⇲</b> 손잡이가 나와요. 끌면 돼요.</li>
+          <li>손잡이가 안 나오면 도우미 <b>[설정] → [위치 옮기기]</b>를 누르고 끌어서 옮긴 뒤 [옮기기 끝]을 눌러요.</li>
+          <li><kbd>F7</kbd>: 안내창 숨기기·보이기 (보스전 때 잠깐 치울 때)</li>
+          <li><kbd>F9</kbd>: 게임 화면 왼쪽 위 단축키 안내 줄 켜기·끄기</li>
+        </ol>
+        <p class="tip">카카오판은 게임이 관리자 권한이라, 도우미도 관리자로 켜야 손잡이와 단축키가 게임 안에서 돼요. 주황색 알림의 [관리자로 다시 켜기]를 눌러 주세요.</p>
+      </div><figure style="margin:0"><img src="https://cdn.jsdelivr.net/gh/marony2784-a11y/poe2-helper@bad35f56e36f8c771ab98236cd9cd6df690bde1e/site/img/guide/keys.webp" alt="화면 왼쪽 위 단축키 안내 줄" loading="lazy"><figcaption>F9 — 화면 왼쪽 위 단축키 안내 줄</figcaption></figure></div>
+    </div>
+
+    <div class="howto" id="h-web">
+      <h3>⑩ 웹 빌드 모음 — 한국 유저 빌드 보고 올리기</h3>
+      <p class="what">홈페이지에서 한국어 빌드를 보고, 내 빌드도 회원가입 없이 올릴 수 있어요. 올린 빌드는 프로그램 [추천 빌드]에도 떠요.</p>
+      <ol>
+        <li><a href="/builds">빌드 모음</a>에서 직업별로 빌드를 보고, PoB 코드를 복사해 프로그램 [PoB 코드·링크]에 붙여 넣으면 돼요.</li>
+        <li><a href="/make">트리 찍어서 빌드 만들기</a>에서 트리를 직접 찍고 바로 올릴 수 있어요.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="keys">
+  <div class="wrap">
+    <h2>단축키 한눈에</h2>
+    <p class="lead">게임 안에서 쓰는 키예요. 도우미 <b>[설정]</b>에서 원하는 키로 바꿀 수 있고, [단축키 기본값으로 되돌리기]로 처음 상태로 돌릴 수 있어요.</p>
+    <table class="keys">
+      <tr><th>키</th><th>하는 일</th><th>이렇게 써요</th></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd></td><td>아이템 비교 · 미가공 젬 확인</td><td>게임에서 아이템·젬에 마우스를 올리고 누르기 (게임 기본 복사 키)</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd> 두 번</td><td>지금 낀 장비 등록</td><td>끼고 있는 장비에 마우스를 올리고 빠르게 두 번</td></tr>
+      <tr><td><kbd>F6</kbd></td><td>아이템 등록</td><td>끼고 있는 아이템에 <kbd>Ctrl</kbd>+<kbd>C</kbd> 한 뒤 누르기</td></tr>
+      <tr><td><kbd>F7</kbd></td><td>안내창 숨기기·보이기</td><td>아무 때나</td></tr>
+      <tr><td><kbd>F8</kbd></td><td>퀘스트 다음 할 일 체크</td><td>지금 할 일을 끝냈을 때</td></tr>
+      <tr><td><kbd>F9</kbd></td><td>화면 왼쪽 위 단축키 줄 켜기·끄기</td><td>키가 기억 안 날 때</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>D</kbd></td><td>시세 보기</td><td><kbd>Ctrl</kbd>+<kbd>C</kbd> 다음에 누르기</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="updates" class="log">
+  <div class="wrap">
+    <h2>업데이트 소식</h2>
+    <p class="lead">0.9.2부터는 새 버전이 나오면 프로그램 위쪽 알림의 <b>[지금 업데이트]</b>를 누르면 자동으로 바뀌어요. 그 전 버전을 쓰는 분은 위 다운로드로 새로 받아 덮어쓰면 돼요. (설정·빌드는 그대로)</p>
+    <h3>0.9.2 <span>2026-12-13</span></h3>
+    <ul>
+      <li>게임 화면 왼쪽 위에 단축키 안내 줄 (<kbd>F9</kbd>, 키마다 쓰는 방법도 표시)</li>
+      <li>게임 위 안내창에 "다음에 배울 젬" 표시</li>
+      <li>퀘스트 체크 일부 자동: 다음 지역으로 가면 지난 지역 할 일 체크, 말풍선 NPC 대화 체크, 새 캐릭터면 처음으로</li>
+      <li>카카오판처럼 게임이 관리자 권한일 때 알림 + [관리자로 다시 켜기]</li>
+      <li>[지금 업데이트] 단추, [단축키 기본값으로 되돌리기] 단추</li>
+      <li>안내창 아래가 잘리던 문제, 안내창 설정이 초기화되던 문제 수정</li>
+    </ul>
+    <h3>0.9.1 <span>2026-12-12</span></h3>
+    <ul>
+      <li>[게임 빌드 플래너로 보내기] 후 게임에서 "없음"으로 뜨던 문제 수정 (문서 폴더가 OneDrive일 때)</li>
+      <li>같은 이유로 아이템 필터가 게임 목록에 안 보이던 문제 수정</li>
+    </ul>
+    <h3>0.9.0 <span>2026-12-11</span></h3>
+    <ul>
+      <li>1.0 정식 출시 대응: 1.0 패시브 트리, 새 직업 듀얼리스트·섀도우, 1.0 젬·아이템·시세</li>
+      <li>직업을 고르면 트리가 그 직업 시작 위치로 바로 확대</li>
+    </ul>
   </div>
 </section>
 
@@ -152,6 +333,7 @@ footer .other{display:inline-block;margin-top:10px;padding:8px 14px;border:1px s
       <li>폴더 안의 <b>PoE2Helper.exe</b>를 실행해요.</li>
       <li>파란 "Windows의 PC 보호" 창이 뜨면 <b>추가 정보 → 실행</b>을 눌러요. 개인이 만든 무료 프로그램이라 인증서가 없어서 나오는 안내예요.</li>
       <li>게임을 켜면 로그 파일을 자동으로 찾아요. 못 찾으면 <b>설정</b>에서 게임 폴더의 <code>logs</code> 안 파일을 골라 주세요.</li>
+      <li><b>카카오판</b>이면 게임을 켰을 때 도우미 위쪽 주황색 알림의 <b>[관리자로 다시 켜기]</b>를 눌러 주세요. (게임 안 단축키를 쓰려면 필요해요)</li>
     </ol>
   </div>
 </section>
@@ -176,7 +358,12 @@ footer .other{display:inline-block;margin-top:10px;padding:8px 14px;border:1px s
     <details><summary>돈이 드나요? 광고가 있나요?</summary><p>완전 무료이고 광고도 없어요.</p></details>
     <details><summary>빌드는 어디서 받나요?</summary><p>제일 쉬운 건 <b>[추천 빌드]</b> 탭에서 직업을 고르는 거예요. 다른 빌드를 쓰고 싶으면 maxroll, pobb.in, poe.ninja 같은 사이트의 PoB 코드나 링크를 "PoB 코드·링크" 칸에 붙여 넣으면 돼요. <code>.build</code> 파일을 다운로드하면 자동으로 알아채요.</p></details>
     <details><summary>게임 안 빌드 플래너는 어디서 보나요?</summary><p>게임에서 패시브 트리 창을 열고 왼쪽 위 파란 아이콘 → <b>빌드 플래너</b>에서 보낸 빌드를 고르면 돼요.</p></details>
-    <details><summary>정식 출시(1.0) 내용도 반영되나요?</summary><p>네. 프로그램을 켜면 새 버전이 나왔는지 알려 드려요. 출시 후 트리·퀘스트 안내를 순서대로 업데이트할 예정이에요.</p></details>
+    <details><summary>정식 출시(1.0) 내용도 반영되나요?</summary><p>네. 0.9.0부터 1.0 트리·새 직업이 들어갔어요. 5·6막 퀘스트 안내는 자료가 나오는 대로 추가할게요.</p></details>
+    <details><summary>카카오판인데 게임 안에서 단축키(F6~F9·Ctrl+D)가 안 돼요</summary><p>카카오판 게임은 관리자 권한으로 돌아가서, 일반으로 켠 도우미의 단축키가 게임 안에서 막혀요. 도우미 위쪽(또는 게임 위 안내창)에 뜨는 주황색 알림의 <b>[관리자로 다시 켜기]</b>를 누르고 윈도우가 물어보면 [예]를 눌러 주세요. 도우미 아이콘을 오른쪽 클릭 → "관리자 권한으로 실행"으로 켜도 돼요.</p></details>
+    <details><summary>게임 위 안내창이 안 보여요</summary><p>게임 설정 → 그래픽 → 화면 모드를 <b>테두리 없는 창</b>으로 바꿔 주세요. 전체 화면 모드에서는 다른 프로그램 창이 게임 위에 올라가지 못해요. <kbd>F7</kbd>로 숨겨 둔 건 아닌지도 확인해 보세요.</p></details>
+    <details><summary>빌드 플래너로 보냈는데 게임에 "없음"으로 떠요</summary><p>0.9.1 이상으로 업데이트해 주세요. 윈도우 문서 폴더가 OneDrive로 되어 있으면 생기던 문제를 고쳤어요.</p></details>
+    <details><summary>퀘스트 줄이 자동으로 안 지워져요</summary><p>게임 기록 파일에 남는 것만 자동으로 체크할 수 있어요. 지역 이동과 말풍선 NPC 대화는 자동이지만, 대화창으로 받는 퀘스트·보스 처치·상자 열기는 기록에 안 남아서 <kbd>F8</kbd>로 체크해 주세요. 다음 지역으로 가면 남은 줄은 자동으로 체크돼요.</p></details>
+    <details><summary>업데이트는 어떻게 하나요?</summary><p>0.9.2부터는 새 버전이 나오면 프로그램 위쪽에 알림이 뜨고, <b>[지금 업데이트]</b>를 누르면 받아서 자동으로 바꾸고 다시 켜져요. 그 전 버전은 홈페이지에서 새로 받아 같은 폴더에 덮어쓰면 돼요. 설정·빌드·체크는 그대로 남아요.</p></details>
     <details><summary>Mac에서도 되나요?</summary><p>지금은 Windows만 지원해요.</p></details>
   </div>
 </section>
