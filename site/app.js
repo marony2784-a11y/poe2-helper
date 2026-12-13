@@ -1,11 +1,12 @@
 // 다운로드 수 표시 (버튼 주소는 index.html 에 고정: releases/latest/download)
 (function(){
   var REPO='marony2784-a11y/poe2-helper';
+  var OLD=107; // 지운 옛 릴리스에서 받은 수 (v0.9.0: 107). 앞으로는 옛 릴리스를 지우지 않아요
   var m=document.getElementById('dlmeta');
   function mb(n){return Math.round(n/1048576)+'MB';}
   fetch('https://api.github.com/repos/'+REPO+'/releases?per_page=100').then(function(r){return r.json();}).then(function(list){
     if(!Array.isArray(list)||!list.length) return;
-    var total=0; list.forEach(function(rel){(rel.assets||[]).forEach(function(x){total+=x.download_count||0;});});
+    var total=OLD; list.forEach(function(rel){(rel.assets||[]).forEach(function(x){total+=x.download_count||0;});});
     var rel=list.find(function(r){return !r.draft&&!r.prerelease&&(r.assets||[]).some(function(x){return /\.zip$/i.test(x.name);});});
     if(!rel) return;
     var z=rel.assets.find(function(x){return /\.zip$/i.test(x.name);});
